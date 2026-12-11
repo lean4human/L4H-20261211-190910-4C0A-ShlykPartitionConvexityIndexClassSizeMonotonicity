@@ -24,6 +24,30 @@
           "value": "此猜想给出每个固定总数下各个精确凸性指标类的划分数之间的大小关系。"
         }
       },
+      "review": {
+        "boundary_cases": "With no summands the weights cannot sum to one. With one summand, a unit weight forces it to equal the center, which is excluded. Indices exceeding the support bound give empty classes of size zero.",
+        "correspondence": {
+          "conclusion": "The number of partitions of the upper exact index is at most the number of partitions of the lower exact index at that total.",
+          "correspondence": "The weighted sum sets the total, the real weights give a normalized positive convex combination, and attainment together with minimality defines the finite class that is counted.",
+          "definitions": "The partition polytope uses multiplicity vectors of nonnegative integers. The convexity index is the minimum number of other partitions in a convex combination representing the given partition.",
+          "hypotheses": "The total is positive, and the lower index is at least two and strictly smaller than the upper index. The same total is used for both finite classes.",
+          "reviewer": "site-review-8wU6A0bHOnbDOlKhS5I8MPSh1fY-5a9LTcCxo2Y3FOs",
+          "scope": "The original fixed-total comparison covers every positive total and all ordered indices in range. The author separately states eventual occurrence and discusses possible refinements in the concluding section.",
+          "source_statement": "Section Three, subsection One, after Figure One asks for the size of each exact convexity index class at a fixed positive total to decrease as the index increases."
+        },
+        "dependencies": "Proposition One and Equation Twelve clarify the minimum representation and its support bound. The class-size comparison is the open clause after Figure One. The target defines all its objects using Mathlib.",
+        "domains": "The total and indices are natural numbers in the stated ranges. A partition uses exactly one nonnegative multiplicity for each positive part size at most the total. The weights are real numbers.",
+        "evidence": {
+          "audit_sha256": "fafdee079fda7e18c68bc58cf2605739e0d6e5ed51907c5878e52a47bc2544d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2be1a564b73c44cfd239401dc45ef99afdf55af88f897435ea18ce2752fd25c5"
+        },
+        "nonvacuity": "Section One gives the partition of four with two ones and a two as a midpoint of two other partitions. It belongs to the class of exact index two by the minimal possible representation size.",
+        "preparer": "site-publication-d2dfc6dfde6191dfa046d02f2952abe32c6dbeda",
+        "reviewer": "site-review-8wU6A0bHOnbDOlKhS5I8MPSh1fY-5a9LTcCxo2Y3FOs",
+        "source_sha256": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c",
+        "target_digest": "01daea9fce978053fc20ff56eb6c2f5f8407ff35e7e385af5ed18f7ffebbce80"
+      },
       "source": {
         "authors": [
           "Vladimir A. Shlyk"
@@ -34,7 +58,7 @@
         "revision": "d2dfc6dfde6191dfa046d02f2952abe32c6dbeda",
         "sha256": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01daea9fce978053fc20ff56eb6c2f5f8407ff35e7e385af5ed18f7ffebbce80"
     }
   }

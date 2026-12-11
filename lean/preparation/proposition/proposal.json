@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Identify a partition of $n$ with its multiplicity vector $x=(x_1,\\ldots,x_n)$, where each $x_s$ is a nonnegative integer and $\\sum_{s=1}^{n} s x_s=n$.",
+      "id": "partition-vector",
+      "lean_fragment": "    let isPartition (x : Fin n → Fin (n + 1)) : Prop :=\n      Finset.sum Finset.univ (fun s : Fin n => (s.val + 1) * (x s).val) = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A representation of $x$ with $r$ terms uses pairwise distinct partitions $y^{(1)},\\ldots,y^{(r)}$ of $n$, each different from $x$, and strictly positive real coefficients $\\lambda_1,\\ldots,\\lambda_r$ satisfying\n$$\n\\sum_{j=1}^{r}\\lambda_j=1,\\qquad x_s=\\sum_{j=1}^{r}\\lambda_j y_s^{(j)}\\quad (1\\le s\\le n).\n$$",
+      "id": "convex-representation",
+      "lean_fragment": "    let hasRepresentation (x : Fin n → Fin (n + 1)) (r : ℕ) : Prop :=\n      ∃ (y : Fin r → Fin n → Fin (n + 1)) (weights : Fin r → ℝ),\n        Function.Injective y ∧\n        (∀ j, y j ≠ x) ∧\n        (∀ j, isPartition (y j)) ∧\n        (∀ j, 0 < weights j) ∧\n        Finset.sum Finset.univ weights = 1 ∧\n        (∀ s, ((x s).val : ℝ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$ and an integer $k\\ge 2$, let $C_k(n)$ be the set of partitions of $n$ that admit a representation with $k$ terms and for which every representation has at least $k$ terms.",
+      "id": "exact-index",
+      "lean_fragment": "          Finset.sum Finset.univ (fun j : Fin r => weights j * ((y j s).val : ℝ)))\n    let classSize (k : ℕ) : ℕ :=\n      Nat.card {x : Fin n → Fin (n + 1) //\n        isPartition x ∧\n        hasRepresentation x k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shlyk conjectured that for every positive integer $n$ and all integers $2\\le k<\\ell$,\n$$\n\\lvert C_\\ell(n)\\rvert \\le \\lvert C_k(n)\\rvert.\n$$",
+      "id": "class-size-comparison",
+      "lean_fragment": "        (∀ r : ℕ, hasRepresentation x r → k ≤ r)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2dfc6dfde6191dfa046d02f2952abe32c6dbeda",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines partitions by their multiplicities and counts those whose smallest convex representation has a specified number of terms. It expresses the proposed ordering of the resulting finite classes for every positive total.",
+      "credit": "Vladimir A. Shlyk stated the class size conjecture in the paragraph after Figure One of his 2026 preprint. The same preprint gives the definitions and the support bound used to interpret the comparison.",
+      "motivation": "Shlyk uses the convexity index to describe how the nonvertex partitions of a positive integer are distributed. The conjecture asks whether at each fixed total the number of partitions can only stay the same or fall as the index rises.",
+      "statement": "For a positive integer $n$ and an integer $k\\ge 2$, let $C_k(n)$ be the set of partitions of $n$ that admit a representation with $k$ terms and for which every representation has at least $k$ terms.\n\nShlyk conjectured that for every positive integer $n$ and all integers $2\\le k<\\ell$,\n$$\n\\lvert C_\\ell(n)\\rvert \\le \\lvert C_k(n)\\rvert.\n$$",
+      "title": "Shlyk’s conjecture on the monotonicity of convexity index class sizes for integer partitions"
+    },
+    "zh": {
+      "contribution": "形式化目标以重数向量定义整数划分，并按最短凸组合的项数计数。它对每个正整数总数比较所有满足顺序条件的精确指标类的大小。",
+      "credit": "Vladimir A. Shlyk 在二〇二六年预印本图一之后的段落阐述类大小猜想。同版论文给出所用的定义与支撑大小上界。",
+      "motivation": "Shlyk 用凸性指标描述一个正整数的非顶点划分如何分布。猜想询问在每个固定总数下，随着凸性指标升高，具有该精确指标的划分数是否始终不增。",
+      "statement": "设 $n$ 为正整数，$k\\ge 2$ 为整数。令 $C_k(n)$ 为满足以下条件的 $n$ 的划分所成的集合：它有一个恰含 $k$ 项的表示，且它的每个表示都至少含 $k$ 项。\n\nShlyk 猜想，对每个正整数 $n$ 和所有满足 $2\\le k<\\ell$ 的整数 $k,\\ell$，都有\n$$\n\\lvert C_\\ell(n)\\rvert \\le \\lvert C_k(n)\\rvert.\n$$",
+      "title": "Shlyk 关于整数划分凸性指标类大小单调性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190910-4C0A-ShlykPartitionConvexityIndexClassSizeMonotonicity",
+  "review_scope": {
+    "boundary_cases": "With no summands the weights cannot sum to one. With one summand, a unit weight forces it to equal the center, which is excluded. Indices exceeding the support bound give empty classes of size zero.",
+    "correspondence": {
+      "conclusion": "The number of partitions of the upper exact index is at most the number of partitions of the lower exact index at that total.",
+      "correspondence": "The weighted sum sets the total, the real weights give a normalized positive convex combination, and attainment together with minimality defines the finite class that is counted.",
+      "definitions": "The partition polytope uses multiplicity vectors of nonnegative integers. The convexity index is the minimum number of other partitions in a convex combination representing the given partition.",
+      "hypotheses": "The total is positive, and the lower index is at least two and strictly smaller than the upper index. The same total is used for both finite classes.",
+      "reviewer": "site-review-8wU6A0bHOnbDOlKhS5I8MPSh1fY-5a9LTcCxo2Y3FOs",
+      "scope": "The original fixed-total comparison covers every positive total and all ordered indices in range. The author separately states eventual occurrence and discusses possible refinements in the concluding section.",
+      "source_statement": "Section Three, subsection One, after Figure One asks for the size of each exact convexity index class at a fixed positive total to decrease as the index increases."
+    },
+    "dependencies": "Proposition One and Equation Twelve clarify the minimum representation and its support bound. The class-size comparison is the open clause after Figure One. The target defines all its objects using Mathlib.",
+    "domains": "The total and indices are natural numbers in the stated ranges. A partition uses exactly one nonnegative multiplicity for each positive part size at most the total. The weights are real numbers.",
+    "nonvacuity": "Section One gives the partition of four with two ones and a two as a midpoint of two other partitions. It belongs to the class of exact index two by the minimal possible representation size.",
+    "preparer": "site-publication-d2dfc6dfde6191dfa046d02f2952abe32c6dbeda",
+    "reviewer": "site-review-8wU6A0bHOnbDOlKhS5I8MPSh1fY-5a9LTcCxo2Y3FOs",
+    "source_sha256": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c",
+    "target_digest": "01daea9fce978053fc20ff56eb6c2f5f8407ff35e7e385af5ed18f7ffebbce80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir A. Shlyk"
+    ],
+    "locator": "Section Three, subsection One, in the paragraph immediately after Figure One on printed pages eight and nine.",
+    "path": "README.md",
+    "prior_credit": "Vladimir A. Shlyk stated the conjecture on the sizes of the exact convexity index classes at a fixed total.",
+    "revision": "d2dfc6dfde6191dfa046d02f2952abe32c6dbeda",
+    "sha256": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c"
+  },
+  "source_digest": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c",
+  "sources": {
+    "README.md": {
+      "sha256": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let isPartition (x : Fin n → Fin (n + 1)) : Prop :=\n      Finset.sum Finset.univ (fun s : Fin n => (s.val + 1) * (x s).val) = n\n    let hasRepresentation (x : Fin n → Fin (n + 1)) (r : ℕ) : Prop :=\n      ∃ (y : Fin r → Fin n → Fin (n + 1)) (weights : Fin r → ℝ),\n        Function.Injective y ∧\n        (∀ j, y j ≠ x) ∧\n        (∀ j, isPartition (y j)) ∧\n        (∀ j, 0 < weights j) ∧\n        Finset.sum Finset.univ weights = 1 ∧\n        (∀ s, ((x s).val : ℝ) =\n          Finset.sum Finset.univ (fun j : Fin r => weights j * ((y j s).val : ℝ)))\n    let classSize (k : ℕ) : ℕ :=\n      Nat.card {x : Fin n → Fin (n + 1) //\n        isPartition x ∧\n        hasRepresentation x k ∧\n        (∀ r : ℕ, hasRepresentation x r → k ≤ r)}\n    ∀ k l : ℕ, 2 ≤ k → k < l → classSize l ≤ classSize k\n",
+    "state": "preparing",
+    "target_digest": "01daea9fce978053fc20ff56eb6c2f5f8407ff35e7e385af5ed18f7ffebbce80"
+  },
+  "target_id": "proposition"
+}
