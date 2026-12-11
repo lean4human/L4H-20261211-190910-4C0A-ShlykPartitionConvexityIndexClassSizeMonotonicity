@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero multiplicity is available at each coordinate. The multiplicity bound is inclusive and admits a partition consisting entirely of parts of size one.",
+      "clause": "partition-vector",
+      "conclusion": "The Lean weighted sum and the source definition describe the same partitions, since each nonnegative multiplicity in any partition is bounded by the total.",
+      "definitions": "Section One identifies partitions with their multiplicity vectors. The finite Lean coordinate of value zero corresponds to size one and the last coordinate corresponds to the total itself.",
+      "dependencies": "This clause uses the multiplicity convention of Section One, subsection One. It supplies the common partition predicate for centers and summands.",
+      "hypotheses": "The multiplicities are nonnegative integers and their sum weighted by part size must equal the prescribed total.",
+      "nonvacuity": "Every positive total has a partition consisting of a single part whose size equals that total, so the partition domain is inhabited.",
+      "quantifiers": "For each positive total the vector assigns a multiplicity to every positive part size up to that total.",
+      "scope_and_credit": "The partition definition and its use in the partition polytope are taken from Shlyk’s account in Section One. The finite encoding preserves one vector per partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family has weight sum zero. A singleton family has unit weight and would equal the center, contrary to the different-summand condition.",
+      "clause": "convex-representation",
+      "conclusion": "The coordinate equations are exactly the vector convex combination written component by component for every permissible part size.",
+      "definitions": "The summands are pairwise distinct partitions of the prescribed total and differ from the center. The coefficients are positive and have sum one.",
+      "dependencies": "The partition-vector clause applies to each summand. Duplicate terms may be merged and zero coefficients dropped before counting the minimum number of terms.",
+      "hypotheses": "The section defining convexity index uses other partitions. Equation Twelve states positivity, normalization, and the vector equality for a minimal representation.",
+      "nonvacuity": "The example for total four in Section One gives two distinct summands with equal positive weights and a different center, satisfying these conditions.",
+      "quantifiers": "For each proposed term count, the Lean predicate existentially chooses a full family of summands and real coefficients and tests each coordinate.",
+      "scope_and_credit": "Section One, subsection Two and the proof of Proposition One supply Shlyk’s representation convention. The Lean encoding uses the full real weight domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A partition without a representation cannot satisfy the attainment condition. A partition with a shorter representation fails the minimality condition.",
+      "clause": "exact-index",
+      "conclusion": "The finite subtype contains exactly those partitions attaining the selected index, and its natural cardinality gives the class size.",
+      "definitions": "The opening of Section Three defines exact convexity index by the smallest number of partitions needed in such a representation.",
+      "dependencies": "This clause combines the partition and representation clauses. The natural cardinality counts the finite multiplicity vectors satisfying exact attainment and minimality.",
+      "hypotheses": "A member must be a partition of the fixed total. Both attainment and minimality are tested with the same predicate for positive convex representations.",
+      "nonvacuity": "The midpoint example at total four has a representation with two summands. The normalization and exclusion conditions prevent a representation using fewer terms.",
+      "quantifiers": "The class is specified for every index at least two. Membership requires a representation of that size and a bound against every possible representation size.",
+      "scope_and_credit": "The class convention is Shlyk’s definition at the start of Section Three. Proposition One identifies an upper bound for the indices that can occur.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition One bounds the index by the support size, which is at most the total. The full sequence has a tail of empty classes, so the weak comparison includes equality there.",
+      "clause": "class-size-comparison",
+      "conclusion": "The upper-index class has cardinality at most that of the lower-index class. This expresses the all-index reading of decrease as non-increase.",
+      "definitions": "Both numbers count the exact convexity index classes as defined in Section Three, and the larger index is the subscript of the class on the left.",
+      "dependencies": "The comparison uses the three preceding definitions. Comparing successive indices and comparing every ordered pair are equivalent by transitivity over the natural indices.",
+      "hypotheses": "The source says for each total and uses the increasing order of indices. Lean requires positivity of the total and the strict order of the two indices.",
+      "nonvacuity": "At total four the source supplies a partition of exact index two. The universal comparison also tests totals and indices for which the higher class may be nonempty.",
+      "quantifiers": "For every positive total and every ordered pair of indices beginning at two, a single comparison is made at that same total.",
+      "scope_and_credit": "The paragraph after Figure One attributes this fixed-total conjecture to Shlyk. The later discussion of a possible reversal gives no instance or proof of a reversal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2be1a564b73c44cfd239401dc45ef99afdf55af88f897435ea18ce2752fd25c5",
+  "repository": "lean4human/L4H-20261211-190910-4C0A-ShlykPartitionConvexityIndexClassSizeMonotonicity",
+  "reviewer_operation": "site-review-8wU6A0bHOnbDOlKhS5I8MPSh1fY-5a9LTcCxo2Y3FOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper gives the multiplicity-vector domain in Section One, the use of other partitions in defining the convexity index, and the exact index classes at the start of Section Three. Equation Twelve spells out the normalized positive convex combination. The paragraph after Figure One independently conjectures decreasing class sizes for each fixed total. The frozen manuscript and target preserve the complete fixed-total comparison with a weak inequality, which includes the zero tail of classes under Proposition One. Section Four records a possible reversal and more limited patterns as conjectural discussion.",
+  "source_digest": "180aced45c31741627fa13a0a67513940136c9569fd747ce6dc3703b5e0f0c7c",
+  "target_id": "proposition"
+}
